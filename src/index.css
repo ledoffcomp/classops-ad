@@ -1,0 +1,396 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Onest', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #f6f8fb;
+  --bg-surface: #ffffff;
+  --bg-surface-solid: #ffffff;
+  --bg-recessed: #f1f5f9;
+  --border-subtle: rgba(98, 105, 118, 0.16);
+  --border-strong: rgba(98, 105, 118, 0.28);
+  --text-primary: #182433;
+  --text-secondary: #495667;
+  --text-muted: #667382;
+  --accent-primary: #206bc4;
+  --accent-cyan: #4299e1;
+  --accent-hover: #1a569d;
+  --accent-soft: rgba(32, 107, 196, 0.1);
+  --signal-amber: #f59f00;
+  --tabler-green: #2fb344;
+  --tabler-red: #d63939;
+  --floor-bg: #f8fafc;
+  --floor-grid-line: rgba(100, 116, 139, 0.12);
+  --monitor-bezel-top: #262c36;
+  --monitor-bezel-bottom: #14181f;
+  --led-running: #206bc4;
+  --led-warning: #f59f00;
+  --led-ok: #2fb344;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #151f2c;
+  --bg-surface: #1b293a;
+  --bg-surface-solid: #1b293a;
+  --bg-recessed: #1f3044;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-primary: #f4f6fa;
+  --text-secondary: #b8c4d4;
+  --text-muted: #7f8ea3;
+  --accent-primary: #3b82f6;
+  --accent-cyan: #38bdf8;
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --signal-amber: #f59f00;
+  --tabler-green: #2fb344;
+  --tabler-red: #e04f4f;
+  --floor-bg: #111a26;
+  --floor-grid-line: rgba(56, 189, 248, 0.1);
+  --monitor-bezel-top: #2b3444;
+  --monitor-bezel-bottom: #111622;
+  --led-running: #38bdf8;
+  --led-warning: #fbbf24;
+  --led-ok: #34d399;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Слой скролл-контейнера без перекрытия анимированного фона */
+.noc-canvas {
+  position: relative;
+  isolation: isolate;
+}
+
+.bg-noc-dots {
+  background-image: radial-gradient(rgba(32, 107, 196, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.dark .bg-noc-dots {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+}
+
+.bg-academic-grid {
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .bg-academic-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+}
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(36px, 24px, 0) scale(1.08);
+  }
+}
+
+@keyframes aurora-drift-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-32px, -24px, 0) scale(1.06);
+  }
+}
+
+@keyframes float-symbol {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(6deg);
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes noc-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.animate-aurora {
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+
+.animate-aurora-reverse {
+  animation: aurora-drift-reverse 22s ease-in-out infinite;
+}
+
+.animate-float-symbol {
+  animation: float-symbol 11s ease-in-out infinite;
+}
+
+.animate-orbit-spin {
+  animation: orbit-spin 64s linear infinite;
+}
+
+.animate-noc-sweep {
+  animation: noc-sweep 14s linear infinite;
+}
+
+/* Архитектурная сетка пола учебной аудитории */
+.classroom-floor-grid {
+  background-color: var(--floor-bg);
+  background-image:
+    linear-gradient(to right, var(--floor-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--floor-grid-line) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Корпус монитора рабочей станции */
+.monitor-bezel {
+  background: linear-gradient(180deg, var(--monitor-bezel-top) 0%, var(--monitor-bezel-bottom) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 22px -6px rgba(15, 23, 42, 0.35);
+}
+
+.dark .monitor-bezel {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 26px -6px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(56, 189, 248, 0.08);
+}
+
+/* Выключенный экран монитора с мягким матовым бликом */
+.monitor-screen-off {
+  background: linear-gradient(135deg, #161d29 0%, #090d14 55%, #111827 100%);
+}
+
+/* Карточки в стиле Tabler */
+.card-elevated,
+.lab-panel,
+.tabler-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(24, 36, 51, 0.04);
+  transition: border-color 180ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.dark .card-elevated,
+.dark .lab-panel,
+.dark .tabler-card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.card-elevated:not(.shadow-2xl):hover,
+.lab-panel:not(.shadow-2xl):hover,
+.tabler-card:not(.shadow-2xl):hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 6px 18px -4px rgba(24, 36, 51, 0.08);
+}
+
+.dark .card-elevated:not(.shadow-2xl):hover,
+.dark .lab-panel:not(.shadow-2xl):hover,
+.dark .tabler-card:not(.shadow-2xl):hover {
+  border-color: rgba(59, 130, 246, 0.32);
+  box-shadow: 0 8px 22px -4px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(59, 130, 246, 0.14);
+}
+
+.lab-panel-interactive {
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lab-panel-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(32, 107, 196, 0.45);
+  box-shadow: 0 10px 24px -6px rgba(32, 107, 196, 0.16), 0 4px 10px -4px rgba(24, 36, 51, 0.08);
+}
+
+.dark .lab-panel-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.22);
+}
+
+.lab-panel-interactive:active {
+  transform: translateY(0);
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-line {
+  stroke-dasharray: 1400;
+  animation: draw-line 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes grow-bar {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-grow-bar {
+  transform-origin: bottom;
+  animation: grow-bar 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Открытая шапка экрана с перегородкой */
+.lab-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 1rem;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-enter {
+  animation: card-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes packet-dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-packet-dash {
+  animation: packet-dash 1.3s linear infinite;
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(320%);
+    opacity: 0;
+  }
+}
+
+.animate-scan-line {
+  animation: scan-line 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Аккуратные скроллбары */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-enter,
+  .animate-packet-dash,
+  .animate-scan-line,
+  .animate-aurora,
+  .animate-aurora-reverse,
+  .animate-float-symbol,
+  .animate-orbit-spin,
+  .animate-noc-sweep {
+    animation: none;
+  }
+
+  .lab-panel-interactive:hover {
+    transform: none;
+  }
+
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
